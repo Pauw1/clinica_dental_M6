@@ -1,0 +1,20 @@
+{% extends 'gestion_dental/base.html' %}
+{% block content %}
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Listado de Pacientes</h2>
+        <a href="{% url 'agregar_paciente' %}" class="btn btn-primary">Registrar Paciente</a>
+    </div>
+    <table class="table table-hover bg-white shadow-sm rounded">
+        <thead class="table-light"><tr><th>RUT</th><th>Nombre</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+        <tbody>
+            {% for p in pacientes %}
+            <tr>
+                <td>{{ p.rut }}</td>
+                <td>{{ p.nombre }} {{ p.apellido }}</td>
+                <td>{{ p.telefono }}</td>
+                <td><button class="btn btn-sm btn-outline-info">Ver ficha</button></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
